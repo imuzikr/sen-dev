@@ -95,8 +95,22 @@ for tool in ('agents', 'claude', 'gemini'):
     require(path in guide and path in (DL / GUIDE).read_text('utf-8'), path)
 print('OK install prompts, tool paths, chat fallback and recovery instructions')
 require('GitHub Issues' in readme, 'feedback')
-for file in ('problem.md', 'suggestion.md', 'config.yml'):
-    require((ROOT / '.github' / 'ISSUE_TEMPLATE' / file).is_file(), file)
+issue_dir = ROOT / '.github/ISSUE_TEMPLATE'
+issue_url = repo_url + '/issues/new'
+contributing = (ROOT / 'CONTRIBUTING.md').read_text('utf-8')
+require(issue_url + '/choose' in readme and 'id="feedback"' in readme, 'beginner feedback')
+for template in ('problem.md', 'suggestion.md'):
+    form = (issue_dir / template).read_text('utf-8')
+    name = re.search(r'^name: (.+)$', form, re.M).group(1)
+    require(name in readme and issue_url + '?template=' + template in contributing, template)
+    require('학생 정보' in form and '취약점' in form, 'public issue safety')
+require('blank_issues_enabled: false' in (issue_dir / 'config.yml').read_text('utf-8'), 'template chooser')
+require('SECURITY.md' in readme and 'SECURITY.md' in contributing, 'security help')
+for label in ('버그', '기능 제안', '문서 개선', '법령·지침', '보안 개선', '현장 의견', '반영 완료'):
+    require('|' + label + '|' in contributing, label)
+pr = (ROOT / '.github/pull_request_template.md').read_text('utf-8')
+require('관련 이슈' in pr and '확인한 내용' in pr and '학생 자료' in pr, 'PR template')
+print('OK beginner guidance, 2 issue templates, 7 label descriptions and PR template')
 print('OK MIT, author, beta, README downloads, Issues templates, no Pages')
 count = 0
 paths = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.relative_to(ROOT).parts}
