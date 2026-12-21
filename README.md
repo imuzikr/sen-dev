@@ -4,22 +4,25 @@
 
 초·중·고·특수학교 선생님을 위한 한국어 AI 스킬입니다. 개인정보 보호, 학교운영위원회 심의, 학생별 접근 권한, AI 서비스 이용 조건 등을 수업 상황에 맞춰 점검합니다. 앱을 만들지 않고 질문만 해도 됩니다.
 
-**v0.18 공개 베타** · [MIT 라이선스](LICENSE) · [GitHub Issues 이용 안내](CONTRIBUTING.md)
+**현재 설치 버전 · v0.18 공개 베타** · [MIT 라이선스](LICENSE) · [GitHub Issues 이용 안내](CONTRIBUTING.md)
 
 제작자　AX시대 교사 개발자를 위한 문제 해결 안내서
 
 [일반 채팅으로 체험](#try-chat) · [처음 쓰는 분을 위한 안내](docs/start.md) · [설치·업데이트 상세 절차](INSTALL.md)
+
+**설치와 업데이트에 쓰는 주소는 하나입니다.** [https://github.com/imuzikr/sen-dev](https://github.com/imuzikr/sen-dev)
+
+이 페이지의 설치 파일은 검증을 마친 버전입니다. 처음 사용하실 때는 1번, 이미 설치하셨다면 4번 요청문을 복사하세요.
 
 ## 1. AI에게 설치 부탁하기
 
 **Codex, Claude Code, Gemini CLI**에서 웹앱을 만들 프로젝트 폴더를 열고, 아래 상자의 내용을 복사해 AI에게 보내세요. AI가 프로젝트 파일을 읽고 쓸 수 있어야 합니다.
 
 ```text
-https://github.com/imuzikr/sen-dev/blob/main/INSTALL.md
-위 안내에 따라 지금 작업 중인 프로젝트에 sen-dev를 설치해 주세요.
-저장소 안의 sen-dev 폴더만 사용해 주세요.
-이미 설치돼 있으면 덮어쓰지 말고 버전부터 알려 주세요.
-설치한 위치와 버전, 실제로 사용할 수 있는지 확인한 결과를 알려 주세요.
+https://github.com/imuzikr/sen-dev
+이 저장소의 INSTALL.md를 읽고 현재 프로젝트에 sen-dev를 설치해 주세요.
+이미 설치돼 있으면 덮어쓰지 말고 버전을 알려 주세요.
+설치한 위치와 버전, 스킬 목록에서 확인한 결과를 알려 주세요.
 ```
 
 프로젝트 폴더 없이 **일반 AI 채팅에서 써 보려면** [설치 없이 체험하기](#try-chat)로 가세요. 저장소에 접근할 수 없다는 메시지가 나오면 [기본 ZIP으로 설치하는 방법](docs/start.md)을 확인하세요.
@@ -50,11 +53,14 @@ sen-dev를 적용해 주세요. 고등학교 과학 시간에 로그인 없이
 ## 4. 업데이트 부탁하기
 
 ```text
-https://github.com/imuzikr/sen-dev/blob/main/INSTALL.md
-위 안내에 따라 이 프로젝트의 sen-dev와 배포 버전을 비교해 주세요.
+https://github.com/imuzikr/sen-dev
+이 저장소의 INSTALL.md를 읽고 현재 프로젝트의 sen-dev와
+README에 안내된 설치 버전을 비교해 주세요.
 새 버전이 있을 때만 업데이트하고, 직접 수정한 파일이 있으면 먼저 물어보세요.
 작업 기록은 그대로 두고 변경점과 확인 결과를 알려 주세요.
 ```
+
+설명이나 예시만 바뀌어 버전이 같다면 다시 설치할 필요가 없습니다. [변경 기록](CHANGELOG.md)에서 스킬 변경 여부를 확인하세요.
 
 <a id="try-chat"></a>
 ## 5. 설치 없이 체험하기

@@ -71,8 +71,19 @@ guide = (ROOT / 'INSTALL.md').read_text('utf-8')
 start = (ROOT / 'docs/start.md').read_text('utf-8')
 prompts = re.findall(r'```text\n(.*?)\n```', readme, re.S)
 require(len(prompts) >= 5, 'install, verify, first use, update and chat prompts')
-install_url = 'https://github.com/imuzikr/sen-dev/blob/main/INSTALL.md'
-require(install_url in prompts[0] and install_url in prompts[3], 'install guide URL')
+repo_url = 'https://github.com/imuzikr/sen-dev'
+for prompt in (prompts[0], prompts[3]):
+    require(prompt.splitlines()[0] == repo_url and 'INSTALL.md' in prompt, 'repository entry point')
+    require('/releases/' not in prompt and '/tags/' not in prompt, 'independent of releases')
+require('같은 커밋' in guide and '`main`' in guide, 'consistent sources')
+version = 'v' + bank['version']
+require(f'**현재 설치 버전 · {version} 공개 베타**' in readme, 'README install version')
+require(f'지금은 {version} 공개 베타' in guide, 'INSTALL version')
+require(f'sen-dev-{version}.zip' == BASIC, 'bank and ZIP version')
+require(f'](downloads/{BASIC})' in guide and '](downloads/SHA256SUMS.txt)' in guide, 'ZIP and digest links')
+for source in (readme, guide, start):
+    require('/releases/download/' not in source and '/releases/latest' not in source, 'stale release download')
+print('OK repository-first install and update, version and checksum links')
 require('프로젝트' in prompts[0] and '덮어쓰지' in prompts[0], 'project install safety')
 require('목록' in prompts[1] and '버전' in prompts[1], 'discovery check')
 require('작업 기록' in prompts[3] and '업데이트' in prompts[3], 'safe update')
