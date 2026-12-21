@@ -1,0 +1,35 @@
+# 로컬 설정과 비밀값
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.credentials.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.log
+*.bak
+*.tmp
+
+# 프로젝트별 작업 기록과 원본 자료
+/TASK.md
+/SAFETY_CHECKLIST.md
+/SAFETY_CHECKLIST.json
+/AGENTS.md
+/인수인계.md
+/References/
+/backup*/
+*.pdf
+*.csv
+*.xlsx
+*.zip
+!/downloads/sen-dev-v0.18.zip
+!/downloads/sen-dev-gemini-v0.18.zip
+!/downloads/sen-dev-v0.18-all.zip

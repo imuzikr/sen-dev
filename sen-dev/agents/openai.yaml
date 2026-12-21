@@ -1,0 +1,4 @@
+interface:
+  display_name: "sen-dev · AX시대 교사 개발자를 위한 문제 해결 안내서 스킬"
+  short_description: "학교 개인정보 보호 상담과 학습지원 소프트웨어 선정·개발·운영을 돕습니다"
+  default_prompt: "$sen-dev 스킬로 학교 개인정보 보호 또는 교육용 앱에 관한 제 질문에 쉽게 답하고, 지금 필요한 일만 알려 주세요."

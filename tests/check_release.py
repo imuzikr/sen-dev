@@ -1,0 +1,94 @@
+"""Run from a local copy with Python 3.10+ and no external packages."""
+from pathlib import Path, PurePosixPath
+import hashlib
+import json
+import re
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+DL = ROOT / 'downloads'
+BASIC = 'sen-dev-v0.18.zip'
+GEMINI = 'sen-dev-gemini-v0.18.zip'
+CHAT = 'sen-dev-chat-v0.18.txt'
+GUIDE = '설치와-호환성-v0.18.md'
+ALL = 'sen-dev-v0.18-all.zip'
+FILES = {BASIC, GEMINI, CHAT, GUIDE, ALL}
+
+
+def require(test, message):
+    if not test:
+        raise SystemExit('FAIL ' + str(message))
+
+
+def read_zip(name):
+    with ZipFile(DL / name) as z:
+        names = z.namelist()
+        require(len(names) == len(set(names)), name)
+        for path in names:
+            p = PurePosixPath(path)
+            require('..' not in p.parts and not p.is_absolute() and '\\' not in path and ':' not in path, path)
+        return {p: z.read(p) for p in names}
+
+
+require({p.name for p in DL.iterdir()} == FILES | {'SHA256SUMS.txt'}, 'download list')
+sums = (DL / 'SHA256SUMS.txt').read_text('utf-8').splitlines()
+expected = {hashlib.sha256((DL / f).read_bytes()).hexdigest() + '  ' + f for f in FILES}
+require(len(sums) == len(FILES) and set(sums) == expected, 'SHA-256')
+require(hashlib.sha256((DL / ALL).read_bytes()).hexdigest() ==
+        '22e5b641dbf01a1a497de7e18eb968d7a97706e4deb8d3cc7db6967ab204101f', ALL)
+bundle = read_zip(ALL)
+require(set(bundle) == (FILES - {ALL}) | {
+    'checklist-v0.18.json', 'checklist-v0.18.md', 'TASK.template.md',
+    'SAFETY_CHECKLIST.template.json', 'SAFETY_CHECKLIST.template.md', 'LICENSE', 'NOTICE.md'}, 'bundle')
+for name in FILES - {ALL}:
+    require(bundle[name] == (DL / name).read_bytes(), name)
+bank = json.loads(bundle['checklist-v0.18.json'])
+require(bank['version'] == '0.18' and len(bank['groups']) == 18, 'version and groups')
+require(sum(len(g['items']) for g in bank['groups']) == 246, 'questions')
+require(len(bank['sources']) == 150 and len(bank['review_cases']) == 152, 'sources or cases')
+skill = {p.relative_to(ROOT).as_posix(): p.read_bytes()
+         for p in (ROOT / 'sen-dev').rglob('*') if p.is_file()}
+require(len(skill) == 46 and skill == read_zip(BASIC), 'basic ZIP or skill directory')
+require({f'sen-dev/{k}': v for k, v in read_zip(GEMINI).items()} == skill, 'Gemini ZIP')
+print('OK 5 downloads, SHA-256, 11 bundle entries, 46 matching skill files, 246 questions')
+
+
+license_text = (ROOT / 'LICENSE').read_bytes()
+author = 'AX시대 교사 개발자를 위한 문제 해결 안내서'
+project = 'AX시대 교사 개발자를 위한 문제 해결 안내서 스킬'
+require(('Copyright (c) 2026 ' + author).encode() in license_text, 'MIT credit')
+require(license_text == bundle['LICENSE'] == skill['sen-dev/LICENSE.md'], 'license mismatch')
+require(bundle[CHAT].endswith(license_text), 'TXT license')
+for file in ('README.md', 'NOTICE.md', 'docs/release-v0.18.md',
+             'sen-dev/SKILL.md', 'downloads/' + CHAT, 'downloads/' + GUIDE):
+    body = (ROOT / file).read_text('utf-8')
+    require(all(x in body for x in (project, author, 'v0.18 공개 베타', 'MIT')), file)
+require(all(not (ROOT / f).exists() for f in ('index.html', '.nojekyll')), 'Pages deferred')
+readme = (ROOT / 'README.md').read_text('utf-8')
+require(all('](downloads/' + name + ')' in readme for name in FILES), 'README downloads')
+require('GitHub Issues' in readme, 'feedback')
+for file in ('problem.md', 'suggestion.md', 'config.yml'):
+    require((ROOT / '.github' / 'ISSUE_TEMPLATE' / file).is_file(), file)
+print('OK MIT, author, beta, README downloads, Issues templates, no Pages')
+count = 0
+paths = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.relative_to(ROOT).parts}
+for file in sorted(paths):
+    p = ROOT / file
+    require(not p.is_symlink(), file)
+    require(p.suffix.lower() not in ('.pdf', '.xlsx', '.csv', '.pem', '.key', '.bak'), file)
+    require(not p.name.startswith('.env') and p.name not in {
+        'AGENTS.md', '인수인계.md', 'TASK.md', 'SAFETY_CHECKLIST.json', 'SAFETY_CHECKLIST.md'}, file)
+    if p.suffix == '.zip':
+        require(p.parent == DL and p.name in FILES, file)
+    if p.suffix != '.md':
+        continue
+    links = re.findall(r'\]\(([^)]+)\)', p.read_text('utf-8'))
+    for link in links:
+        url = urlsplit(link)
+        if url.scheme in ('https', 'http', 'mailto') or not url.path:
+            continue
+        dest = (p.parent / unquote(url.path)).resolve()
+        require(ROOT in dest.parents and dest.relative_to(ROOT).as_posix() in paths, file + ' -> ' + link)
+        count += 1
+print('OK', count, 'local links including all README downloads')
