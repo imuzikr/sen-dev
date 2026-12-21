@@ -67,6 +67,22 @@ for file in ('README.md', 'NOTICE.md', 'docs/release-v0.18.md',
 require(all(not (ROOT / f).exists() for f in ('index.html', '.nojekyll')), 'Pages deferred')
 readme = (ROOT / 'README.md').read_text('utf-8')
 require(all('](downloads/' + name + ')' in readme for name in FILES), 'README downloads')
+guide = (ROOT / 'INSTALL.md').read_text('utf-8')
+start = (ROOT / 'docs/start.md').read_text('utf-8')
+prompts = re.findall(r'```text\n(.*?)\n```', readme, re.S)
+require(len(prompts) >= 5, 'install, verify, first use, update and chat prompts')
+install_url = 'https://github.com/imuzikr/sen-dev/blob/main/INSTALL.md'
+require(install_url in prompts[0] and install_url in prompts[3], 'install guide URL')
+require('프로젝트' in prompts[0] and '덮어쓰지' in prompts[0], 'project install safety')
+require('목록' in prompts[1] and '버전' in prompts[1], 'discovery check')
+require('작업 기록' in prompts[3] and '업데이트' in prompts[3], 'safe update')
+require('첨부' in prompts[4] and 'id="try-chat"' in readme, 'chat fallback')
+require(BASIC in start and '제거' in start, 'local ZIP and removal help')
+require(all(term in guide for term in ('백업', '복원', '영구 삭제', '권한', '버전', '확인값')), 'recovery guidance')
+for tool in ('agents', 'claude', 'gemini'):
+    path = f'.{tool}/skills/sen-dev/SKILL.md'
+    require(path in guide and path in (DL / GUIDE).read_text('utf-8'), path)
+print('OK install prompts, tool paths, chat fallback and recovery instructions')
 require('GitHub Issues' in readme, 'feedback')
 for file in ('problem.md', 'suggestion.md', 'config.yml'):
     require((ROOT / '.github' / 'ISSUE_TEMPLATE' / file).is_file(), file)
