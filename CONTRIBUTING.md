@@ -1,6 +1,6 @@
-# sen-dev에 의견 보내기
+# teacher-sen-dev에 의견 보내기
 
-[처음으로](README.md) · [기존 의견 검색](https://github.com/imuzikr/sen-dev/issues) · [새 의견 등록](https://github.com/imuzikr/sen-dev/issues/new/choose) · [보안 안내](SECURITY.md)
+[처음으로](README.md) · [기존 의견 검색](https://github.com/imuzikr/teacher-sen-dev/issues) · [새 의견 등록](https://github.com/imuzikr/teacher-sen-dev/issues/new/choose) · [보안 안내](SECURITY.md)
 
 ## 사용 경험과 개선 아이디어는 GitHub Issues로 받습니다
 
@@ -8,8 +8,8 @@
 
 |이런 경우|선택할 양식|
 |---|---|
-|설치가 어렵거나 예상과 다르게 작동해요. 설명이나 법령 출처가 잘못됐어요.|[안내 오류 또는 어려운 표현](https://github.com/imuzikr/sen-dev/issues/new?template=problem.md)|
-|점검을 추가하고 싶어요. 수업에서 느낀 불편이나 활용 경험을 나누고 싶어요.|[개선 제안](https://github.com/imuzikr/sen-dev/issues/new?template=suggestion.md)|
+|설치가 어렵거나 예상과 다르게 작동해요. 설명이나 법령 출처가 잘못됐어요.|[안내 오류 또는 어려운 표현](https://github.com/imuzikr/teacher-sen-dev/issues/new?template=problem.md)|
+|점검을 추가하고 싶어요. 수업에서 느낀 불편이나 활용 경험을 나누고 싶어요.|[개선 제안](https://github.com/imuzikr/teacher-sen-dev/issues/new?template=suggestion.md)|
 
 제목에 핵심을 적고 본문에는 어떤 상황에서 무엇을 기대했는지 적어 주세요. 버전이나 도구 이름을 모르면 생략해도 됩니다. 근거가 변경됐다면 공개된 공식 문서의 제목, 주소와 적용 시점을 알려 주세요.
 
@@ -21,14 +21,14 @@
 
 1. 이 저장소를 본인 계정에 복사(Fork)한 뒤 새 브랜치에서 한 가지 주제를 수정합니다.
 2. 변경 전후의 차이와 확인 방법을 적습니다. 직접 작성하거나 공유할 권한이 있는 자료만 포함하고 [이용 조건](NOTICE.md)을 확인하세요.
-3. [Pull requests](https://github.com/imuzikr/sen-dev/pulls)에서 **New pull request**를 선택합니다. 대상 저장소가 `imuzikr/sen-dev`, 대상 브랜치가 `main`인지 확인하세요.
+3. [Pull requests](https://github.com/imuzikr/teacher-sen-dev/pulls)에서 **New pull request**를 선택합니다. 대상 저장소가 `imuzikr/teacher-sen-dev`, 대상 브랜치가 `main`인지 확인하세요.
 4. 작성 양식에 변경 이유와 시험 결과를 적습니다. 관련 이슈가 있으면 번호를 연결하세요. 시험하지 못한 부분도 밝혀 주세요.
 
 스킬 문항이나 생성된 문서의 경우 수정할 근거와 위치를 명시하세요. 설치 ZIP이나 확인값은 직접 편집할 필요가 없습니다. 관리자가 원본과 대조하고 필요한 배포 파일을 다시 생성해 [검증](docs/verification.md)한 뒤 반영 여부를 결정합니다.
 
 ## 의견을 접수한 뒤
 
-등록한 분은 라벨을 고르지 않아도 됩니다. 관리자가 내용을 읽고 하나 이상의 [분류 라벨](https://github.com/imuzikr/sen-dev/labels)을 붙입니다.
+등록한 분은 라벨을 고르지 않아도 됩니다. 관리자가 내용을 읽고 하나 이상의 [분류 라벨](https://github.com/imuzikr/teacher-sen-dev/labels)을 붙입니다.
 
 |라벨|분류 기준|
 |---|---|

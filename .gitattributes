@@ -1,4 +1,4 @@
 * text=auto eol=lf
-/sen-dev/** -text
+/teacher-sen-dev/** -text
 /downloads/** -text
 *.zip binary

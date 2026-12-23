@@ -1,16 +1,16 @@
-# sen-dev · AX시대 교사 개발자를 위한 문제 해결 안내서 스킬
+# teacher-sen-dev · AX시대 교사 개발자를 위한 문제 해결 안내서 스킬
 
 **수업 아이디어를 AI에게 말하면, 만들기 전에 확인할 일부터 알려 줍니다.**
 
 초·중·고·특수학교 선생님을 위한 한국어 AI 스킬입니다. 개인정보 보호, 학교운영위원회 심의, 학생별 접근 권한, AI 서비스 이용 조건 등을 수업 상황에 맞춰 점검합니다. 앱을 만들지 않고 질문만 해도 됩니다.
 
-**현재 설치 버전 · v0.18 공개 베타** · [MIT 라이선스](LICENSE) · [의견 등록하기](https://github.com/imuzikr/sen-dev/issues/new/choose) · [GitHub Issues 이용 안내](#feedback)
+**현재 설치 버전 · v0.24 정식판** · [MIT 라이선스](LICENSE) · [의견 등록하기](https://github.com/imuzikr/teacher-sen-dev/issues/new/choose) · [GitHub Issues 이용 안내](#feedback)
 
 제작자　AX시대 교사 개발자를 위한 문제 해결 안내서
 
 [일반 채팅으로 체험](#try-chat) · [처음 쓰는 분을 위한 안내](docs/start.md) · [설치·업데이트 상세 절차](INSTALL.md)
 
-**설치와 업데이트에 쓰는 주소는 하나입니다.** [https://github.com/imuzikr/sen-dev](https://github.com/imuzikr/sen-dev)
+**설치와 업데이트에 쓰는 주소는 하나입니다.** [https://github.com/imuzikr/teacher-sen-dev](https://github.com/imuzikr/teacher-sen-dev)
 
 이 페이지의 설치 파일은 검증을 마친 버전입니다. 처음 사용하실 때는 1번, 이미 설치하셨다면 4번 요청문을 복사하세요.
 
@@ -19,8 +19,8 @@
 **Codex, Claude Code, Gemini CLI**에서 웹앱을 만들 프로젝트 폴더를 열고, 아래 상자의 내용을 복사해 AI에게 보내세요. AI가 프로젝트 파일을 읽고 쓸 수 있어야 합니다.
 
 ```text
-https://github.com/imuzikr/sen-dev
-이 저장소의 INSTALL.md를 읽고 현재 프로젝트에 sen-dev를 설치해 주세요.
+https://github.com/imuzikr/teacher-sen-dev
+이 저장소의 INSTALL.md를 읽고 현재 프로젝트에 teacher-sen-dev를 설치해 주세요.
 이미 설치돼 있으면 덮어쓰지 말고 버전을 알려 주세요.
 설치한 위치와 버전, 스킬 목록에서 확인한 결과를 알려 주세요.
 ```
@@ -32,16 +32,16 @@ https://github.com/imuzikr/sen-dev
 같은 프로젝트에서 **새 대화**를 시작하고 아래 문장을 보내세요.
 
 ```text
-이 프로젝트의 sen-dev가 사용 가능한 스킬 목록에 있나요?
+이 프로젝트의 teacher-sen-dev가 사용 가능한 스킬 목록에 있나요?
 설치된 파일에서 버전을 확인하고, 목록을 직접 볼 수 없다면 그렇게 알려 주세요.
 ```
 
-목록에 `sen-dev`가 있고 설치된 버전이 표시되면 첫 질문을 해 보세요. 파일만 복사됐거나 스킬이 보이지 않으면 [도구별 확인 방법](docs/start.md)을 참고하세요.
+목록에 `teacher-sen-dev`가 있고 설치된 버전이 표시되면 첫 질문을 해 보세요. 파일만 복사됐거나 스킬이 보이지 않으면 [도구별 확인 방법](docs/start.md)을 참고하세요.
 
 ## 3. 첫 질문 보내기
 
 ```text
-sen-dev를 적용해 주세요. 고등학교 과학 시간에 로그인 없이
+teacher-sen-dev를 적용해 주세요. 고등학교 과학 시간에 로그인 없이
 중화 반응 실험을 하는 웹앱을 만들려고 해요.
 코드는 작성하지 말고 수업 전에 확인할 일만 알려 주세요.
 ```
@@ -52,12 +52,14 @@ sen-dev를 적용해 주세요. 고등학교 과학 시간에 로그인 없이
 
 ## 4. 업데이트 부탁하기
 
+이전에 `sen-dev`를 설치하셨다면 아래 요청문을 사용하세요. 두 이름을 동시에 활성화하면 같은 안내를 두 번 받을 수 있습니다. 프로젝트의 작업 기록은 그대로 사용합니다.
+
 ```text
-https://github.com/imuzikr/sen-dev
-이 저장소의 INSTALL.md를 읽고 현재 프로젝트의 sen-dev와
+https://github.com/imuzikr/teacher-sen-dev
+이 저장소의 INSTALL.md를 읽고 현재 프로젝트의 teacher-sen-dev 또는 예전 이름 sen-dev와
 README에 안내된 설치 버전을 비교해 주세요.
 새 버전이 있을 때만 업데이트하고, 직접 수정한 파일이 있으면 먼저 물어보세요.
-작업 기록은 그대로 두고 변경점과 확인 결과를 알려 주세요.
+이전 스킬은 검색 경로 밖에 백업하고 새 이름 한 곳만 활성화해 주세요. 작업 기록은 그대로 두고 변경점과 확인 결과를 알려 주세요.
 ```
 
 설명이나 예시만 바뀌어 버전이 같다면 다시 설치할 필요가 없습니다. [변경 기록](CHANGELOG.md)에서 스킬 변경 여부를 확인하세요.
@@ -65,13 +67,17 @@ README에 안내된 설치 버전을 비교해 주세요.
 <a id="try-chat"></a>
 ## 5. 설치 없이 체험하기
 
-[대화용 TXT 받기](downloads/sen-dev-chat-v0.18.txt) → 파일을 읽을 수 있는 AI 채팅에 첨부 → 아래 문장 보내기
+번호만 뽑거나 시간만 재는 단순 도구는 기능 위주로 답합니다. 학습 활동을 담은 앱을 처음 계획하거나 제작할 때는 서울특별시교육청이 제시한 가이드라인을 안내서에서 다듬었다는 점과 이번 앱에서 왜 중요한지 설명하고 일곱 원칙을 한 번 소개하고 앱 개발에 적용하도록 권합니다. “두 번째 원칙을 수업 예로 설명해 주세요”처럼 이어서 물어보세요. 교육적 가치가 궁금하다면 “종이 학습지와 비교할 때 학생이 하는 일이 어떻게 달라질까요?”라고 물어보세요.
+
+[대화용 TXT 받기](downloads/teacher-sen-dev-chat-v0.24.txt) → 파일을 읽을 수 있는 AI 채팅에 첨부 → 아래 문장 보내기
 
 ```text
-첨부한 sen-dev를 이번 대화에 적용해 주세요.
+첨부한 teacher-sen-dev를 이번 대화에 적용해 주세요.
 학생이 자기 답안만 보게 하려면 무엇을 확인해야 할까요?
 쉬운 말로 세 문장 안에 알려 주세요.
 ```
+
+대화용 TXT에는 문항과 서식 전체가 들어 있어 분량이 큽니다. 짧게 체험하려면 [스킬 본문](teacher-sen-dev/SKILL.md)과 질문에 해당하는 문단, [관련 출처](teacher-sen-dev/references/sources.md)의 해당 행만 복사해도 됩니다. 예를 들어 수업 방법을 비교할 때는 [A01과 PICRAT](teacher-sen-dev/references/A.md#picrat)을 함께 주세요. “teacher-sen-dev v0.24에서 제공한 범위만 적용하고 읽지 못한 부분은 밝혀 주세요”라고 덧붙이세요. 학생 자료나 비밀번호는 빼세요.
 
 이 방법은 현재 대화에서 첨부 자료를 참고합니다. 새 대화에서는 다시 첨부해야 할 수 있습니다.
 
@@ -79,14 +85,14 @@ README에 안내된 설치 버전을 비교해 주세요.
 
 | 사용할 곳 | 받을 파일 | 시작 방법 |
 |---|---|---|
-| 파일을 첨부할 수 있는 AI 채팅에서 먼저 체험 | [대화용 TXT](downloads/sen-dev-chat-v0.18.txt) | 파일을 첨부한 뒤 [체험 문장](#try-chat)을 보내세요. |
-| Codex, Claude Code, Gemini CLI 또는 기본 ZIP을 지원하는 스킬 메뉴 | [기본 ZIP](downloads/sen-dev-v0.18.zip) | 코딩 도구는 압축을 풀고 `sen-dev` 폴더를 설치하세요. 업로드 메뉴에서는 해당 서비스의 안내를 따르세요. |
-| Gemini 웹 앱의 스킬 메뉴 | [Gemini용 ZIP](downloads/sen-dev-gemini-v0.18.zip) | 스킬 업로드에서 ZIP을 선택하세요. |
-| 문항집과 빈 서식도 함께 보관 | [전체 자료 ZIP](downloads/sen-dev-v0.18-all.zip) | 먼저 압축을 풀고 안에 든 설치 파일 하나만 고르세요. |
+| 파일을 첨부할 수 있는 AI 채팅에서 먼저 체험 | [대화용 TXT](downloads/teacher-sen-dev-chat-v0.24.txt) | 파일을 첨부한 뒤 [체험 문장](#try-chat)을 보내세요. |
+| Codex, Claude Code, Gemini CLI 또는 기본 ZIP을 지원하는 스킬 메뉴 | [기본 ZIP](downloads/teacher-sen-dev-v0.24.zip) | 코딩 도구는 압축을 풀고 `teacher-sen-dev` 폴더를 설치하세요. 업로드 메뉴에서는 해당 서비스의 안내를 따르세요. |
+| Gemini 웹 앱의 스킬 메뉴 | [Gemini용 ZIP](downloads/teacher-sen-dev-gemini-v0.24.zip) | 스킬 업로드에서 ZIP을 선택하세요. |
+| 문항집과 빈 서식도 함께 보관 | [전체 자료 ZIP](downloads/teacher-sen-dev-v0.24-all.zip) | 먼저 압축을 풀고 안에 든 설치 파일 하나만 고르세요. |
 
 링크를 눌러 파일 내용이 보이면 파일 화면의 다운로드 버튼으로 저장하세요. GitHub의 **Code → Download ZIP**이나 **Source code**는 저장소 전체입니다. 스킬 설치에는 위 표의 파일을 쓰세요.
 
-계정 및 학교 관리자 설정에 따라 설치 메뉴가 다릅니다. [도구별 설치 경로와 확인 방법](downloads/설치와-호환성-v0.18.md)을 참고하세요. 모든 제품에서 직접 설치 시험을 마치지는 않았습니다.
+계정 및 학교 관리자 설정에 따라 설치 메뉴가 다릅니다. [도구별 설치 경로와 확인 방법](downloads/설치와-호환성-v0.24.md)을 참고하세요. 모든 제품에서 직접 설치 시험을 마치지는 않았습니다.
 
 ## 7. 답을 읽을 때
 
@@ -104,7 +110,7 @@ README에 안내된 설치 버전을 비교해 주세요.
 
 **GitHub Issues는 사용 중 느낀 불편이나 아이디어를 남기는 공개 게시판입니다.** 글을 쓰려면 GitHub 계정으로 로그인하세요. 코드를 모르셔도 괜찮습니다.
 
-1. [의견 등록하기](https://github.com/imuzikr/sen-dev/issues/new/choose)를 누르세요. 저장소 위쪽의 **Issues → New issue**를 눌러도 됩니다.
+1. [의견 등록하기](https://github.com/imuzikr/teacher-sen-dev/issues/new/choose)를 누르세요. 저장소 위쪽의 **Issues → New issue**를 눌러도 됩니다.
 2. 설명이 어렵거나 오류가 있으면 **안내 오류 또는 어려운 표현**, 새 기능이나 수업 경험을 나누려면 **개선 제안**을 고르세요. **Get started**가 보이면 누르세요.
 3. 제목을 적고 양식의 질문 아래에 아는 내용만 쓰세요. 분류 표시인 라벨은 관리자가 붙입니다.
 4. **학생 이름·답안, 학교명, 비밀번호, API 키와 실제 화면 사진**이 없는지 확인하세요. **Create** 또는 **Submit new issue**를 누르면 등록됩니다.
@@ -115,10 +121,10 @@ README에 안내된 설치 버전을 비교해 주세요.
 >
 > **내용**　학생이 자기 글만 보도록 하는 방법을 물었어요. RLS라는 말이 어려웠어요. 학생 두 명의 예로 설명해 주면 좋겠습니다.
 
-[이미 등록된 의견](https://github.com/imuzikr/sen-dev/issues)에 같은 내용이 있다면 댓글로 남겨도 됩니다. 실제 개인정보 유출이나 악용 가능한 취약점은 공개 게시물에 올리지 말고 [보안 안내](SECURITY.md)를 확인하세요.
+[이미 등록된 의견](https://github.com/imuzikr/teacher-sen-dev/issues)에 같은 내용이 있다면 댓글로 남겨도 됩니다. 실제 개인정보 유출이나 악용 가능한 취약점은 공개 게시물에 올리지 말고 [보안 안내](SECURITY.md)를 확인하세요.
 
 설명이나 코드를 직접 고치셨다면 [수정안 제출 방법(PR)](CONTRIBUTING.md)을 참고하세요. 일반적인 의견은 이슈 하나면 충분합니다.
 
 ## 더 살펴보기
 
-[스킬 본문](sen-dev/SKILL.md) · [교사용 작업 기록 양식](sen-dev/assets/TASK.template.md) · [검증 범위](docs/verification.md) · [개선 의견](CONTRIBUTING.md) · [보안 관련 연락](SECURITY.md) · [이용 조건](NOTICE.md)
+[스킬 본문](teacher-sen-dev/SKILL.md) · [교사용 작업 기록 양식](teacher-sen-dev/assets/TASK.template.md) · [검증 범위](docs/verification.md) · [개선 의견](CONTRIBUTING.md) · [보안 관련 연락](SECURITY.md) · [이용 조건](NOTICE.md)

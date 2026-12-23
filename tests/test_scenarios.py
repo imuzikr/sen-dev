@@ -1,4 +1,4 @@
-"""Offline reference model for sen-dev scenarios. No network, account, or secret access."""
+"""Offline reference model for teacher-sen-dev scenarios. No network, account, or secret access."""
 import unittest
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -104,9 +104,9 @@ class FakeClass:
 
 class Tests(unittest.TestCase):
     def test_scenario_map(self):
-        archive = Path(__file__).resolve().parents[1] / 'downloads' / 'sen-dev-v0.18-all.zip'
+        archive = Path(__file__).resolve().parents[1] / 'downloads' / 'teacher-sen-dev-v0.24-all.zip'
         with zipfile.ZipFile(archive) as package:
-            cases = json.loads(package.read('checklist-v0.18.json'))['field_cases'][-7:]
+            cases = json.loads(package.read('checklist-v0.24.json'))['field_cases'][-7:]
         self.assertEqual(len(cases),7)
         self.assertTrue({'E06','J07','J14','J16','G23','H16','I12','L17','K14','K15'}
                         <= set().union(*(s['items'] for s in cases)))

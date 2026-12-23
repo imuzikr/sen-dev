@@ -1,4 +1,4 @@
-# sen-dev 설치와 업데이트 · 코딩 에이전트용
+# teacher-sen-dev 설치와 업데이트 · 코딩 에이전트용
 
 선생님은 [README의 요청문](README.md)을 복사해 사용하세요. 이 문서는 프로젝트 파일을 다룰 수 있는 AI가 참고할 절차입니다. 사용자가 요청한 작업만 수행합니다.
 
@@ -6,30 +6,32 @@
 
 - 대상은 사용자가 웹앱을 만드는 **현재 프로젝트 한 곳**입니다. 원본 저장소나 임시 다운로드 폴더를 설치 대상으로 삼지 않습니다. 프로젝트나 사용 도구가 불명확할 때만 한 가지를 묻습니다.
 - 설치 권한과 스킬 검색 경로를 먼저 확인합니다. 개인 전체 설정, 학교 계정, 저장소 공개 범위는 바꾸지 않습니다. 앱 배포 폴더에 복사하거나 Git에 커밋·업로드하지 않습니다.
-- 현재 프로젝트, 상위에서 적용되는 스킬, 사용자 스킬 목록에서 `sen-dev`와 이전 이름 `teacher-webapp-safety`를 확인합니다. 이미 있으면 위치·버전·중복 여부를 먼저 보고합니다. 설치 요청만 받은 경우 덮어쓰지 않습니다. 다른 프로젝트나 계정 전체에 적용되는 복사본을 임의로 교체하지 않습니다.
+- 현재 프로젝트, 상위에서 적용되는 스킬, 사용자 스킬 목록에서 `teacher-sen-dev`와 이전 이름 `sen-dev` 및 `teacher-webapp-safety`를 확인합니다. 이미 있으면 위치·버전·중복 여부를 먼저 보고합니다. 설치 요청만 받은 경우 덮어쓰지 않습니다. 다른 프로젝트나 계정 전체에 적용되는 복사본을 임의로 교체하지 않습니다.
 
 |사용 도구와 공식 안내|프로젝트 루트 기준으로 설치가 끝난 뒤 보여야 하는 파일|도구에서 확인하기|
 |---|---|---|
-|[Codex](https://developers.openai.com/codex/skills/)|`.agents/skills/sen-dev/SKILL.md`|CLI 또는 IDE에서 `/skills` 또는 `$` 목록을 확인합니다. 반영되지 않으면 Codex를 다시 시작합니다.|
-|[Claude Code](https://code.claude.com/docs/en/skills)|`.claude/skills/sen-dev/SKILL.md`|`/skills`에서 확인하고 새 대화에서 `/sen-dev`를 선택합니다.|
-|[Gemini CLI](https://geminicli.com/docs/cli/skills/)|`.gemini/skills/sen-dev/SKILL.md`|`/skills reload` 후 `/skills list`를 확인합니다.|
+|[Codex](https://developers.openai.com/codex/skills/)|`.agents/skills/teacher-sen-dev/SKILL.md`|CLI 또는 IDE에서 `/skills` 또는 `$` 목록을 확인합니다. 반영되지 않으면 Codex를 다시 시작합니다.|
+|[Claude Code](https://code.claude.com/docs/en/skills)|`.claude/skills/teacher-sen-dev/SKILL.md`|`/skills`에서 확인하고 새 대화에서 `/teacher-sen-dev`를 선택합니다.|
+|[Gemini CLI](https://geminicli.com/docs/cli/skills/)|`.gemini/skills/teacher-sen-dev/SKILL.md`|`/skills reload` 후 `/skills list`를 확인합니다.|
 
-Codex와 Gemini CLI가 같은 프로젝트를 사용하면 공통 경로인 `.agents/skills/sen-dev/` 한 곳만 사용합니다. 기존 경로가 유효하면 그대로 둡니다. 다른 도구는 해당 제품의 공식 설치 방식을 확인하고, 설치를 지원하지 않으면 [TXT 체험](README.md#try-chat)을 안내합니다.
+Codex와 Gemini CLI가 같은 프로젝트를 사용하면 공통 경로인 `.agents/skills/teacher-sen-dev/` 한 곳만 사용합니다. 기존 경로가 유효하면 그대로 둡니다. 다른 도구는 해당 제품의 공식 설치 방식을 확인하고, 설치를 지원하지 않으면 [TXT 체험](README.md#try-chat)을 안내합니다.
 
 ## 2. 설치할 자료 준비
 
-1. [imuzikr/sen-dev](https://github.com/imuzikr/sen-dev)의 `main`에서 [README](README.md)에 표시된 **현재 설치 버전**을 확인합니다. 지금은 v0.18 공개 베타입니다. 사용자가 별도 버전을 지정하지 않으면 이 버전을 기준으로 합니다. 릴리스나 태그의 유무, 마지막 커밋 날짜를 기준으로 업데이트하지 않습니다. 먼저 `main`의 커밋 ID를 확인하고 README, INSTALL.md, 설치 파일, 확인값을 모두 같은 커밋에서 읽습니다. 버전이나 확인값이 맞지 않으면 기존 설치를 유지하고 불일치를 알립니다.
-2. 저장소의 [기본 ZIP](downloads/sen-dev-v0.18.zip)을 임시 폴더에 받고 [SHA-256 목록](downloads/SHA256SUMS.txt)에서 해당 파일명과 값을 대조합니다. ZIP을 사용할 수 없다면 같은 커밋의 [sen-dev 폴더](sen-dev/SKILL.md) 전체를 가져와 원본 파일 목록과 대조합니다. 사용자가 직접 제공한 기본 ZIP도 가능합니다. 확인값을 구하지 못했다면 확인 범위를 알리고 출처가 불명확한 자료는 설치하지 않습니다.
+1. [imuzikr/teacher-sen-dev](https://github.com/imuzikr/teacher-sen-dev)의 `main`에서 [README](README.md)에 표시된 **현재 설치 버전**을 확인합니다. 지금은 v0.24 정식판입니다. 사용자가 별도 버전을 지정하지 않으면 이 버전을 기준으로 합니다. 릴리스나 태그의 유무, 마지막 커밋 날짜를 기준으로 업데이트하지 않습니다. 먼저 `main`의 커밋 ID를 확인하고 README, INSTALL.md, 설치 파일, 확인값을 모두 같은 커밋에서 읽습니다. 버전이나 확인값이 맞지 않으면 기존 설치를 유지하고 불일치를 알립니다.
+2. 저장소의 [기본 ZIP](downloads/teacher-sen-dev-v0.24.zip)을 임시 폴더에 받고 [SHA-256 목록](downloads/SHA256SUMS.txt)에서 해당 파일명과 값을 대조합니다. ZIP을 사용할 수 없다면 같은 커밋의 [teacher-sen-dev 폴더](teacher-sen-dev/SKILL.md) 전체를 가져와 원본 파일 목록과 대조합니다. 사용자가 직접 제공한 기본 ZIP도 가능합니다. 확인값을 구하지 못했다면 확인 범위를 알리고 출처가 불명확한 자료는 설치하지 않습니다.
 3. 압축을 풀기 전에 절대 경로, 상위 폴더로 벗어나는 경로, 링크와 중복 경로가 없는지 확인합니다. 대상과 상위 폴더가 링크를 통해 프로젝트 밖으로 이어지거나 대상이 원본과 겹치면 중단합니다. 다운로드한 코드나 검사 스크립트를 실행할 필요가 없습니다.
-4. 기본 ZIP 안의 `sen-dev/`만 사용합니다. `SKILL.md`의 이름이 `sen-dev`이고 제목의 버전이 요청과 일치하는지, `references/`, `assets/`, `agents/`, `LICENSE.md`가 있는지 확인합니다. v0.18 공개 베타는 46개 파일입니다. 저장소 전체나 `downloads/`를 설치하지 않습니다.
+4. 기본 ZIP 안의 `teacher-sen-dev/`만 사용합니다. `SKILL.md`의 이름이 `teacher-sen-dev`이고 제목의 버전이 요청과 일치하는지, `references/`, `assets/`, `agents/`, `LICENSE.md`가 있는지 확인합니다. v0.24 정식판는 46개 파일입니다. 저장소 전체나 `downloads/`를 설치하지 않습니다.
 
 ## 3. 요청에 맞는 작업 선택
 
 ### 처음 설치
 
-위 표에서 확인한 한 경로에 준비한 폴더 전체를 복사합니다. 예를 들어 Codex라면 `.agents/skills/sen-dev/SKILL.md`가 바로 보여야 합니다. `sen-dev/sen-dev/`로 중복해서 넣지 않습니다. 복사 중 오류가 생기면 이번에 추가한 항목만 원상 복구합니다.
+위 표에서 확인한 한 경로에 준비한 폴더 전체를 복사합니다. 예를 들어 Codex라면 `.agents/skills/teacher-sen-dev/SKILL.md`가 바로 보여야 합니다. `teacher-sen-dev/teacher-sen-dev/`로 중복해서 넣지 않습니다. 복사 중 오류가 생기면 이번에 추가한 항목만 원상 복구합니다.
 
 ### 업데이트
+
+v0.24부터 스킬 이름이 `teacher-sen-dev`입니다. 이전 `sen-dev`도 업데이트 대상으로 확인하세요. 요청한 프로젝트 안의 기존 폴더만 백업 대상으로 삼고 사용자 전체에 적용된 사본은 권한 없이 바꾸지 않습니다. 새 스킬을 먼저 임시 위치에서 검증하고 기존 폴더를 검색 경로 밖에 보관한 다음 새 이름 한 곳만 활성화합니다. 두 이름이 이미 보이면 중복 설치를 멈추고 어느 사본을 옮길지 확인합니다. 기존 TASK.md 표시와 앱별 기록은 보존합니다. 복원할 때 새 사본도 검색 경로 밖으로 옮긴 뒤 이전 이름과 경로를 되살립니다.
 
 프로젝트에 설치된 버전, 배포 버전과 [변경 기록](CHANGELOG.md)을 비교합니다. 버전 숫자를 순서대로 비교하고 동일하거나 설치본이 더 최신이면 유지합니다. 같은 버전인데 내용이 다르면 차이를 먼저 보고합니다. 버전이나 원래 파일을 확인할 수 없으면 자동 교체하지 않습니다.
 
@@ -43,10 +45,10 @@ Codex와 Gemini CLI가 같은 프로젝트를 사용하면 공통 경로인 `.ag
 
 원본과 대상의 파일 목록과 내용을 대조합니다. 사용 도구에서 실제로 스킬 목록을 확인할 수 있으면 확인하고, 목록을 볼 수 없는 경우에는 한 가지 확인 방법만 알려 줍니다. 파일 복사만으로 자동 호출이나 인식 성공을 단정하지 않습니다.
 
-> 예시 — 현재 프로젝트의 `.agents/skills/sen-dev`에 v0.18을 설치했고 46개 파일이 원본과 일치합니다. 이 대화에서는 스킬 목록을 확인할 수 없으니 같은 프로젝트의 새 대화에서 sen-dev가 보이는지 확인해 주세요.
+> 예시 — 현재 프로젝트의 `.agents/skills/teacher-sen-dev`에 v0.24을 설치했고 46개 파일이 원본과 일치합니다. 이 대화에서는 스킬 목록을 확인할 수 없으니 같은 프로젝트의 새 대화에서 teacher-sen-dev가 보이는지 확인해 주세요.
 
 ## 진행할 수 없을 때
 
 - **저장소가 보이지 않음** — 주소와 현재 로그인한 계정의 접근 권한을 확인합니다. 권한이 없으면 배포자가 제공한 기본 ZIP을 사용하도록 안내합니다. 채팅으로 비밀번호, 토큰, 인증 코드를 받지 않습니다.
-- **프로젝트에 쓸 수 없음** — 필요한 폴더와 권한을 설명하고 설치를 보류합니다. 파일 첨부가 허용되면 [대화용 TXT](downloads/sen-dev-chat-v0.18.txt)로 체험할 수 있습니다.
+- **프로젝트에 쓸 수 없음** — 필요한 폴더와 권한을 설명하고 설치를 보류합니다. 파일 첨부가 허용되면 [대화용 TXT](downloads/teacher-sen-dev-chat-v0.24.txt)로 체험할 수 있습니다.
 - **설치가 보이지 않음** — 폴더 중첩, 도구별 경로, 동일 이름의 다른 설치본, 비활성화와 관리자 제한을 확인합니다. 같은 파일을 여러 위치에 복사하지 않습니다.

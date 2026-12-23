@@ -8,11 +8,11 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DL = ROOT / 'downloads'
-BASIC = 'sen-dev-v0.18.zip'
-GEMINI = 'sen-dev-gemini-v0.18.zip'
-CHAT = 'sen-dev-chat-v0.18.txt'
-GUIDE = '설치와-호환성-v0.18.md'
-ALL = 'sen-dev-v0.18-all.zip'
+BASIC = 'teacher-sen-dev-v0.24.zip'
+GEMINI = 'teacher-sen-dev-gemini-v0.24.zip'
+CHAT = 'teacher-sen-dev-chat-v0.24.txt'
+GUIDE = '설치와-호환성-v0.24.md'
+ALL = 'teacher-sen-dev-v0.24-all.zip'
 FILES = {BASIC, GEMINI, CHAT, GUIDE, ALL}
 
 
@@ -36,34 +36,34 @@ sums = (DL / 'SHA256SUMS.txt').read_text('utf-8').splitlines()
 expected = {hashlib.sha256((DL / f).read_bytes()).hexdigest() + '  ' + f for f in FILES}
 require(len(sums) == len(FILES) and set(sums) == expected, 'SHA-256')
 require(hashlib.sha256((DL / ALL).read_bytes()).hexdigest() ==
-        '22e5b641dbf01a1a497de7e18eb968d7a97706e4deb8d3cc7db6967ab204101f', ALL)
+        '8c03a5a29f2d10e94552e3cfe6188a1a4aaf0f9b84705799c339a8655c4413a7', ALL)
 bundle = read_zip(ALL)
 require(set(bundle) == (FILES - {ALL}) | {
-    'checklist-v0.18.json', 'checklist-v0.18.md', 'TASK.template.md',
+    'checklist-v0.24.json', 'checklist-v0.24.md', 'TASK.template.md',
     'SAFETY_CHECKLIST.template.json', 'SAFETY_CHECKLIST.template.md', 'LICENSE', 'NOTICE.md'}, 'bundle')
 for name in FILES - {ALL}:
     require(bundle[name] == (DL / name).read_bytes(), name)
-bank = json.loads(bundle['checklist-v0.18.json'])
-require(bank['version'] == '0.18' and len(bank['groups']) == 18, 'version and groups')
-require(sum(len(g['items']) for g in bank['groups']) == 246, 'questions')
-require(len(bank['sources']) == 150 and len(bank['review_cases']) == 152, 'sources or cases')
+bank = json.loads(bundle['checklist-v0.24.json'])
+require(bank['version'] == '0.24' and len(bank['groups']) == 18, 'version and groups')
+require(sum(len(g['items']) for g in bank['groups']) == 250, 'questions')
+require(len(bank['sources']) == 174 and len(bank['review_cases']) == 243 and len(bank['field_cases']) == 52, 'sources or cases')
 skill = {p.relative_to(ROOT).as_posix(): p.read_bytes()
-         for p in (ROOT / 'sen-dev').rglob('*') if p.is_file()}
+         for p in (ROOT / 'teacher-sen-dev').rglob('*') if p.is_file()}
 require(len(skill) == 46 and skill == read_zip(BASIC), 'basic ZIP or skill directory')
-require({f'sen-dev/{k}': v for k, v in read_zip(GEMINI).items()} == skill, 'Gemini ZIP')
-print('OK 5 downloads, SHA-256, 11 bundle entries, 46 matching skill files, 246 questions')
+require({f'teacher-sen-dev/{k}': v for k, v in read_zip(GEMINI).items()} == skill, 'Gemini ZIP')
+print('OK 5 downloads, SHA-256, 11 bundle entries, 46 matching skill files, 250 questions')
 
 
 license_text = (ROOT / 'LICENSE').read_bytes()
 author = 'AX시대 교사 개발자를 위한 문제 해결 안내서'
 project = 'AX시대 교사 개발자를 위한 문제 해결 안내서 스킬'
 require(('Copyright (c) 2026 ' + author).encode() in license_text, 'MIT credit')
-require(license_text == bundle['LICENSE'] == skill['sen-dev/LICENSE.md'], 'license mismatch')
+require(license_text == bundle['LICENSE'] == skill['teacher-sen-dev/LICENSE.md'], 'license mismatch')
 require(bundle[CHAT].endswith(license_text), 'TXT license')
-for file in ('README.md', 'NOTICE.md', 'docs/release-v0.18.md',
-             'sen-dev/SKILL.md', 'downloads/' + CHAT, 'downloads/' + GUIDE):
+for file in ('README.md', 'NOTICE.md', 'docs/release-v0.24.md',
+             'teacher-sen-dev/SKILL.md', 'downloads/' + CHAT, 'downloads/' + GUIDE):
     body = (ROOT / file).read_text('utf-8')
-    require(all(x in body for x in (project, author, 'v0.18 공개 베타', 'MIT')), file)
+    require(all(x in body for x in (project, author, 'v0.24 정식판', 'MIT')), file)
 require(all(not (ROOT / f).exists() for f in ('index.html', '.nojekyll')), 'Pages deferred')
 readme = (ROOT / 'README.md').read_text('utf-8')
 require(all('](downloads/' + name + ')' in readme for name in FILES), 'README downloads')
@@ -71,15 +71,15 @@ guide = (ROOT / 'INSTALL.md').read_text('utf-8')
 start = (ROOT / 'docs/start.md').read_text('utf-8')
 prompts = re.findall(r'```text\n(.*?)\n```', readme, re.S)
 require(len(prompts) >= 5, 'install, verify, first use, update and chat prompts')
-repo_url = 'https://github.com/imuzikr/sen-dev'
+repo_url = 'https://github.com/imuzikr/teacher-sen-dev'
 for prompt in (prompts[0], prompts[3]):
     require(prompt.splitlines()[0] == repo_url and 'INSTALL.md' in prompt, 'repository entry point')
     require('/releases/' not in prompt and '/tags/' not in prompt, 'independent of releases')
 require('같은 커밋' in guide and '`main`' in guide, 'consistent sources')
 version = 'v' + bank['version']
-require(f'**현재 설치 버전 · {version} 공개 베타**' in readme, 'README install version')
-require(f'지금은 {version} 공개 베타' in guide, 'INSTALL version')
-require(f'sen-dev-{version}.zip' == BASIC, 'bank and ZIP version')
+require(f'**현재 설치 버전 · {version} 정식판**' in readme, 'README install version')
+require(f'지금은 {version} 정식판' in guide, 'INSTALL version')
+require(f'teacher-sen-dev-{version}.zip' == BASIC, 'bank and ZIP version')
 require(f'](downloads/{BASIC})' in guide and '](downloads/SHA256SUMS.txt)' in guide, 'ZIP and digest links')
 for source in (readme, guide, start):
     require('/releases/download/' not in source and '/releases/latest' not in source, 'stale release download')
@@ -91,7 +91,7 @@ require('첨부' in prompts[4] and 'id="try-chat"' in readme, 'chat fallback')
 require(BASIC in start and '제거' in start, 'local ZIP and removal help')
 require(all(term in guide for term in ('백업', '복원', '영구 삭제', '권한', '버전', '확인값')), 'recovery guidance')
 for tool in ('agents', 'claude', 'gemini'):
-    path = f'.{tool}/skills/sen-dev/SKILL.md'
+    path = f'.{tool}/skills/teacher-sen-dev/SKILL.md'
     require(path in guide and path in (DL / GUIDE).read_text('utf-8'), path)
 print('OK install prompts, tool paths, chat fallback and recovery instructions')
 require('GitHub Issues' in readme, 'feedback')
@@ -111,7 +111,7 @@ for label in ('버그', '기능 제안', '문서 개선', '법령·지침', '보
 pr = (ROOT / '.github/pull_request_template.md').read_text('utf-8')
 require('관련 이슈' in pr and '확인한 내용' in pr and '학생 자료' in pr, 'PR template')
 print('OK beginner guidance, 2 issue templates, 7 label descriptions and PR template')
-print('OK MIT, author, beta, README downloads, Issues templates, no Pages')
+print('OK MIT, author, stable, README downloads, Issues templates, no Pages')
 count = 0
 paths = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.relative_to(ROOT).parts}
 for file in sorted(paths):
@@ -131,5 +131,11 @@ for file in sorted(paths):
             continue
         dest = (p.parent / unquote(url.path)).resolve()
         require(ROOT in dest.parents and dest.relative_to(ROOT).as_posix() in paths, file + ' -> ' + link)
+        if url.fragment:
+            require(dest.read_text("utf-8").count('id="'+url.fragment+'"')==1, link)
         count += 1
 print('OK', count, 'local links including all README downloads')
+
+require(bank['status']=='정식판' and 'name: teacher-sen-dev' in skill['teacher-sen-dev/SKILL.md'].decode(), 'skill identity')
+require(b'$teacher-sen-dev ' in skill['teacher-sen-dev/agents/openai.yaml'], 'invocation')
+require(not (ROOT / 'sen-dev').exists() and 'sen-dev' in prompts[3].split('teacher-sen-dev')[-1], 'upgrade path')

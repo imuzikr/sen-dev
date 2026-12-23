@@ -2,7 +2,7 @@
 
 [첫 화면과 설치 요청문](../README.md) · [수업 질문 예시](examples.md) · [자주 묻는 질문](faq.md)
 
-처음 설치하거나 나중에 업데이트할 때는 [sen-dev 저장소](https://github.com/imuzikr/sen-dev)를 여세요. 첫 화면에서 **현재 설치 버전**을 확인하고 원하는 요청문을 복사하세요.
+처음 설치하거나 나중에 업데이트할 때는 [teacher-sen-dev 저장소](https://github.com/imuzikr/teacher-sen-dev)를 여세요. 첫 화면에서 **현재 설치 버전**을 확인하고 원하는 요청문을 복사하세요.
 
 ## 어떤 방법을 쓰면 될까요?
 
@@ -11,12 +11,12 @@
 
 ## AI가 GitHub에 접근하지 못해요
 
-브라우저에서 저장소를 볼 수 있어도 AI의 인터넷 접근이 제한될 수 있습니다. 이때는 [기본 ZIP](../downloads/sen-dev-v0.18.zip)을 다운로드하세요. 링크가 안 보이면 배포 담당자에게 기본 ZIP을 요청하세요. 비밀번호나 인증 코드를 AI에게 보내지 마세요.
+브라우저에서 저장소를 볼 수 있어도 AI의 인터넷 접근이 제한될 수 있습니다. 이때는 [기본 ZIP](../downloads/teacher-sen-dev-v0.24.zip)을 다운로드하세요. 링크가 안 보이면 배포 담당자에게 기본 ZIP을 요청하세요. 비밀번호나 인증 코드를 AI에게 보내지 마세요.
 
 코딩 도구가 읽을 수 있는 곳에 ZIP을 두고 파일을 선택하거나 경로를 알려 준 뒤 아래 문장을 보내세요.
 
 ```text
-제가 제공한 sen-dev-v0.18.zip 안의 sen-dev 폴더를
+제가 제공한 teacher-sen-dev-v0.24.zip 안의 teacher-sen-dev 폴더를
 현재 코딩 도구가 사용하는 이 프로젝트의 스킬 폴더에 설치해 주세요.
 기존 설치가 있으면 그대로 두세요. 설치 위치와 버전을 확인하고,
 도구가 스킬을 인식했는지는 따로 알려 주세요.
@@ -28,24 +28,24 @@
 
 |사용 도구|무엇을 확인하나요?|
 |---|---|
-|[Codex CLI 또는 IDE](https://developers.openai.com/codex/skills/)|`$`를 입력해 목록에서 `sen-dev`를 찾으세요. 안 보이면 도구를 다시 시작해 보세요.|
-|[Claude Code](https://code.claude.com/docs/en/skills)|`/skills`에서 확인하고 `/sen-dev`를 선택하세요.|
+|[Codex CLI 또는 IDE](https://developers.openai.com/codex/skills/)|`$`를 입력해 목록에서 `teacher-sen-dev`를 찾으세요. 안 보이면 도구를 다시 시작해 보세요.|
+|[Claude Code](https://code.claude.com/docs/en/skills)|`/skills`에서 확인하고 `/teacher-sen-dev`를 선택하세요.|
 |[Gemini CLI](https://geminicli.com/docs/cli/skills/)|`/skills reload` 후 `/skills list`에서 찾으세요.|
 
-메뉴가 다르다면 “현재 프로젝트에서 sen-dev가 인식됐는지 확인해 주세요. 확인할 수 없다면 제가 볼 메뉴 하나만 알려 주세요”라고 요청하세요. AI가 스킬 파일을 읽었더라도 도구의 목록 확인이 남아 있을 수 있습니다.
+메뉴가 다르다면 “현재 프로젝트에서 teacher-sen-dev가 인식됐는지 확인해 주세요. 확인할 수 없다면 제가 볼 메뉴 하나만 알려 주세요”라고 요청하세요. AI가 스킬 파일을 읽었더라도 도구의 목록 확인이 남아 있을 수 있습니다.
 
 ## 처음 써 보기
 
-> sen-dev를 적용해 주세요. 학생들이 수업 소감을 작성하는 앱을 만들고 싶어요. 파일은 아직 만들지 말고 먼저 결정할 일 하나만 알려 주세요.
+> teacher-sen-dev를 적용해 주세요. 학생들이 수업 소감을 작성하는 앱을 만들고 싶어요. 파일은 아직 만들지 말고 먼저 결정할 일 하나만 알려 주세요.
 
 설치 중에 실제 학생 명단, 학교 계정 정보, API 키가 필요하지 않습니다. 답변에서 AI가 직접 확인한 부분과 앞으로 시험할 부분을 구분해 보세요.
 
 ## 이 프로젝트에서 사용을 중단하려면
 
 ```text
-이 프로젝트에 설치한 sen-dev만 제거해 주세요.
+이 프로젝트에 설치한 teacher-sen-dev만 제거해 주세요.
 제가 바꾼 파일이 있으면 먼저 알려 주세요. 복구할 수 있도록 보관하고
 앱 코드, 작업 기록과 다른 스킬은 그대로 두세요.
 ```
 
-[직접 설치 안내](../downloads/설치와-호환성-v0.18.md) · [코딩 도구용 상세 절차](../INSTALL.md)
+[직접 설치 안내](../downloads/설치와-호환성-v0.24.md) · [코딩 도구용 상세 절차](../INSTALL.md)

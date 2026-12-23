@@ -30,6 +30,6 @@ __pycache__/
 *.csv
 *.xlsx
 *.zip
-!/downloads/sen-dev-v0.18.zip
-!/downloads/sen-dev-gemini-v0.18.zip
-!/downloads/sen-dev-v0.18-all.zip
+!/downloads/teacher-sen-dev-v0.24.zip
+!/downloads/teacher-sen-dev-gemini-v0.24.zip
+!/downloads/teacher-sen-dev-v0.24-all.zip
