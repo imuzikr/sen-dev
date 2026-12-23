@@ -69,7 +69,7 @@ README에 안내된 설치 버전을 비교해 주세요.
 
 번호만 뽑거나 시간만 재는 단순 도구는 기능 위주로 답합니다. 학습 활동을 담은 앱을 처음 계획하거나 제작할 때는 서울특별시교육청이 제시한 가이드라인을 안내서에서 다듬었다는 점과 이번 앱에서 왜 중요한지 설명하고 일곱 원칙을 한 번 소개하고 앱 개발에 적용하도록 권합니다. “두 번째 원칙을 수업 예로 설명해 주세요”처럼 이어서 물어보세요. 교육적 가치가 궁금하다면 “종이 학습지와 비교할 때 학생이 하는 일이 어떻게 달라질까요?”라고 물어보세요.
 
-[대화용 TXT 받기](downloads/teacher-sen-dev-chat-v0.24.txt) → 파일을 읽을 수 있는 AI 채팅에 첨부 → 아래 문장 보내기
+[대화용 TXT 받기](downloads/teacher-sen-dev-chat.txt) → 파일을 읽을 수 있는 AI 채팅에 첨부 → 아래 문장 보내기
 
 ```text
 첨부한 teacher-sen-dev를 이번 대화에 적용해 주세요.
@@ -83,12 +83,14 @@ README에 안내된 설치 버전을 비교해 주세요.
 
 ## 6. 직접 설치하거나 파일 받기
 
+아래 ZIP과 TXT 파일명은 버전이 바뀌어도 그대로입니다. 설치 버전은 이 페이지 상단과 스킬 본문에서 확인하세요. 이전에 버전 번호가 들어간 주소를 공유하셨다면 아래 파일의 새 주소로 바꿔 주세요.
+
 | 사용할 곳 | 받을 파일 | 시작 방법 |
 |---|---|---|
-| 파일을 첨부할 수 있는 AI 채팅에서 먼저 체험 | [대화용 TXT](downloads/teacher-sen-dev-chat-v0.24.txt) | 파일을 첨부한 뒤 [체험 문장](#try-chat)을 보내세요. |
-| Codex, Claude Code, Gemini CLI 또는 기본 ZIP을 지원하는 스킬 메뉴 | [기본 ZIP](downloads/teacher-sen-dev-v0.24.zip) | 코딩 도구는 압축을 풀고 `teacher-sen-dev` 폴더를 설치하세요. 업로드 메뉴에서는 해당 서비스의 안내를 따르세요. |
-| Gemini 웹 앱의 스킬 메뉴 | [Gemini용 ZIP](downloads/teacher-sen-dev-gemini-v0.24.zip) | 스킬 업로드에서 ZIP을 선택하세요. |
-| 문항집과 빈 서식도 함께 보관 | [전체 자료 ZIP](downloads/teacher-sen-dev-v0.24-all.zip) | 먼저 압축을 풀고 안에 든 설치 파일 하나만 고르세요. |
+| 파일을 첨부할 수 있는 AI 채팅에서 먼저 체험 | [대화용 TXT](downloads/teacher-sen-dev-chat.txt) | 파일을 첨부한 뒤 [체험 문장](#try-chat)을 보내세요. |
+| Codex, Claude Code, Gemini CLI 또는 기본 ZIP을 지원하는 스킬 메뉴 | [기본 ZIP](downloads/teacher-sen-dev.zip) | 코딩 도구는 압축을 풀고 `teacher-sen-dev` 폴더를 설치하세요. 업로드 메뉴에서는 해당 서비스의 안내를 따르세요. |
+| Gemini 웹 앱의 스킬 메뉴 | [Gemini용 ZIP](downloads/teacher-sen-dev-gemini.zip) | 스킬 업로드에서 ZIP을 선택하세요. |
+| 문항집과 빈 서식도 함께 보관 | [전체 자료 ZIP](downloads/teacher-sen-dev-all.zip) | 먼저 압축을 풀고 안에 든 설치 파일 하나만 고르세요. |
 
 링크를 눌러 파일 내용이 보이면 파일 화면의 다운로드 버튼으로 저장하세요. GitHub의 **Code → Download ZIP**이나 **Source code**는 저장소 전체입니다. 스킬 설치에는 위 표의 파일을 쓰세요.
 

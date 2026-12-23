@@ -8,10 +8,10 @@ MIT 라이선스 · 개선 의견은 저장소의 GitHub Issues로 받습니다.
 
 |필요한 용도|첨부 파일|
 |---|---|
-|파일을 읽는 채팅에서 체험|teacher-sen-dev-chat-v0.24.txt|
-|코딩 도구 및 기본 스킬 설치|teacher-sen-dev-v0.24.zip|
-|Gemini 웹 앱의 스킬 메뉴|teacher-sen-dev-gemini-v0.24.zip|
-|문항집과 빈 양식까지 보관|teacher-sen-dev-v0.24-all.zip|
+|파일을 읽는 채팅에서 체험|teacher-sen-dev-chat.txt|
+|코딩 도구 및 기본 스킬 설치|teacher-sen-dev.zip|
+|Gemini 웹 앱의 스킬 메뉴|teacher-sen-dev-gemini.zip|
+|문항집과 빈 양식까지 보관|teacher-sen-dev-all.zip|
 
 전체 묶음은 먼저 풀어 주세요. 자동 생성되는 Source code 파일은 스킬 설치용으로 선택하지 마세요.
 

@@ -104,7 +104,7 @@ class FakeClass:
 
 class Tests(unittest.TestCase):
     def test_scenario_map(self):
-        archive = Path(__file__).resolve().parents[1] / 'downloads' / 'teacher-sen-dev-v0.24-all.zip'
+        archive = Path(__file__).resolve().parents[1] / 'downloads' / 'teacher-sen-dev-all.zip'
         with zipfile.ZipFile(archive) as package:
             cases = json.loads(package.read('checklist-v0.24.json'))['field_cases'][-7:]
         self.assertEqual(len(cases),7)

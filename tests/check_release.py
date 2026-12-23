@@ -8,11 +8,11 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DL = ROOT / 'downloads'
-BASIC = 'teacher-sen-dev-v0.24.zip'
-GEMINI = 'teacher-sen-dev-gemini-v0.24.zip'
-CHAT = 'teacher-sen-dev-chat-v0.24.txt'
+BASIC = 'teacher-sen-dev.zip'
+GEMINI = 'teacher-sen-dev-gemini.zip'
+CHAT = 'teacher-sen-dev-chat.txt'
 GUIDE = '설치와-호환성-v0.24.md'
-ALL = 'teacher-sen-dev-v0.24-all.zip'
+ALL = 'teacher-sen-dev-all.zip'
 FILES = {BASIC, GEMINI, CHAT, GUIDE, ALL}
 
 
@@ -36,7 +36,7 @@ sums = (DL / 'SHA256SUMS.txt').read_text('utf-8').splitlines()
 expected = {hashlib.sha256((DL / f).read_bytes()).hexdigest() + '  ' + f for f in FILES}
 require(len(sums) == len(FILES) and set(sums) == expected, 'SHA-256')
 require(hashlib.sha256((DL / ALL).read_bytes()).hexdigest() ==
-        '8c03a5a29f2d10e94552e3cfe6188a1a4aaf0f9b84705799c339a8655c4413a7', ALL)
+        'a6fef34a959098810faf72a4679c29b0b319dc37c30e23cf597b9f7e81a39547', ALL)
 bundle = read_zip(ALL)
 require(set(bundle) == (FILES - {ALL}) | {
     'checklist-v0.24.json', 'checklist-v0.24.md', 'TASK.template.md',
@@ -79,7 +79,13 @@ require('같은 커밋' in guide and '`main`' in guide, 'consistent sources')
 version = 'v' + bank['version']
 require(f'**현재 설치 버전 · {version} 정식판**' in readme, 'README install version')
 require(f'지금은 {version} 정식판' in guide, 'INSTALL version')
-require(f'teacher-sen-dev-{version}.zip' == BASIC, 'bank and ZIP version')
+require({BASIC,GEMINI,CHAT,ALL} == {'teacher-sen-dev.zip','teacher-sen-dev-gemini.zip',
+        'teacher-sen-dev-chat.txt','teacher-sen-dev-all.zip'}, 'stable download names')
+require(version in skill['teacher-sen-dev/SKILL.md'].decode().splitlines()[5], 'bank and skill version')
+require(version in bundle[CHAT].decode().splitlines()[0], 'bank and chat version')
+for file in (ROOT/'README.md', ROOT/'INSTALL.md', DL/GUIDE, *(ROOT/'docs').glob('*.md')):
+    require(not re.search(r'teacher-sen-dev[\w.-]*-v[0-9.]+(?:-all)?\.(?:txt|zip)', file.read_text('utf-8')), file)
+require(all('!/downloads/'+f in (ROOT/'.gitignore').read_text('utf-8') for f in (BASIC, GEMINI, ALL)), 'tracked ZIPs')
 require(f'](downloads/{BASIC})' in guide and '](downloads/SHA256SUMS.txt)' in guide, 'ZIP and digest links')
 for source in (readme, guide, start):
     require('/releases/download/' not in source and '/releases/latest' not in source, 'stale release download')
