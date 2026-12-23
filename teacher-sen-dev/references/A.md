@@ -16,7 +16,7 @@
 
 선택 예　직접 실험하기 / 결과 설명하기 / 직접 답하기
 
-근거　교사개발자 안내서 2부 길잡이 3쪽 / 교사개발자 안내서 3부 부록 I 72쪽 / 교사개발자 안내서 1부(1222_검토의견).hwp 2장 윤리 7대 원칙·4가지 관점 / [Kimmons, Graham & West (2020) · The PICRAT Model for Technology Integration in Teacher Preparation](https://citejournal.org/volume-20/issue-1-20/general/the-picrat-model-for-technology-integration-in-teacher-preparation/) 두 축
+근거　교사개발자 안내서 2부 길잡이 3쪽 / 교사개발자 안내서 3부 부록 I 72쪽 / 교사 개발자 안내서 1부(1222).pdf 9~13쪽 · 2장 윤리 7대 원칙과 PICRAT / [Kimmons, Graham & West (2020) · The PICRAT Model for Technology Integration in Teacher Preparation](https://citejournal.org/volume-20/issue-1-20/general/the-picrat-model-for-technology-integration-in-teacher-preparation/) 두 축
 
 ## A02 어느 학교급에서 누가 언제까지 쓰며 결과를 누구에게 보여 주나요?
 
@@ -96,9 +96,9 @@
 
 5. **공공성 우선 원칙**　우리 반과 학교에 함께 도움이 되는지 살핍니다. 학생 자료를 빼고 다른 교사와 수업 경험을 나눕니다.
 
-6. **창작의 책임과 저작물 이용 원칙**　학생이 쓴 글과 교재를 어디까지 쓸 수 있는지 확인합니다. 예를 들어 교사가 직접 첨삭할 때와 외부 AI로 원문을 보낼 때를 구분합니다. AI가 만든 문제도 오류와 권리를 확인합니다.
+6. **창작의 책임과 저작물 이용 원칙**　AI가 제안해도 채택한 결과는 교사가 확인하고 책임집니다. 예를 들어 해설이 틀렸다면 학생에게 알리고 바로잡습니다. 학생 글과 교재는 수업 중 이용과 외부 AI 전송을 구분합니다. 다른 사람의 코드나 자료는 출처를 밝히고 수정·재배포 조건을 확인합니다.
 
-7. **투명성 및 설명 가능성 원칙**　결과가 나온 이유와 한계를 학생이 이해할 말로 설명합니다. 잘못된 결과를 다시 확인할 방법을 알려 줍니다.
+7. **투명성 및 설명 가능성 원칙**　어떤 자료와 기준으로 결과를 냈는지, 무엇을 직접 확인해야 하는지 쉽게 설명합니다. 근거를 설명하기 어려운 판단은 가급적 자동화하지 않습니다. 예를 들어 글의 길이만으로 학생의 성실성을 판단하지 않습니다.
 
 <a id="picrat"></a>
 
@@ -124,4 +124,4 @@
 
 학생이 먼저 답하고, 교사가 확인한 피드백을 검토해 수정한 뒤 무엇이 왜 바뀌었는지 설명하게 한다. 새 문제를 AI 도움 없이도 해결하는지 확인한다. 창의적 참여나 변환이 모든 수업의 목표는 아니다. 피드백의 안전성·교사 검토는 J10과 별도로 확인한다.
 
-교사개발자 안내서 1부(1222_검토의견).hwp · [Kimmons, Graham & West (2020) · The PICRAT Model for Technology Integration in Teacher Preparation](https://citejournal.org/volume-20/issue-1-20/general/the-picrat-model-for-technology-integration-in-teacher-preparation/)
+교사 개발자 안내서 1부(1222).pdf · [Kimmons, Graham & West (2020) · The PICRAT Model for Technology Integration in Teacher Preparation](https://citejournal.org/volume-20/issue-1-20/general/the-picrat-model-for-technology-integration-in-teacher-preparation/)

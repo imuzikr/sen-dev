@@ -106,7 +106,7 @@ class Tests(unittest.TestCase):
     def test_scenario_map(self):
         archive = Path(__file__).resolve().parents[1] / 'downloads' / 'teacher-sen-dev-all.zip'
         with zipfile.ZipFile(archive) as package:
-            cases = json.loads(package.read('checklist-v0.24.json'))['field_cases'][-7:]
+            cases = json.loads(package.read('checklist-v0.25.json'))['field_cases'][-7:]
         self.assertEqual(len(cases),7)
         self.assertTrue({'E06','J07','J14','J16','G23','H16','I12','L17','K14','K15'}
                         <= set().union(*(s['items'] for s in cases)))
